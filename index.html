@@ -572,16 +572,44 @@ while the mouse is used to point, select and control objects
 on the screen. Learning their functions makes computer use
 easier and more efficient.
 </p>
-
 <h4>3.10 Quick Quiz</h4>
-<p><strong>Question 1:</strong> What is the main function of a keyboard?</p>
-<p><strong>Question 2:</strong> Explain the difference between Enter and Backspace.</p>
-<p><strong>Question 3:</strong> What does Ctrl + C do?</p>
-<p><strong>Question 4:</strong> Name the three main parts of a mouse.</p>
-<p><strong>Question 5:</strong> What is the difference between single-click and double-click?</p>
-<p><strong>Question 6:</strong> Explain what drag and drop means.</p>
-  </div>
 
+<form id="quiz3">
+  <p><strong>Question 1:</strong> What is the main function of a keyboard?</p>
+  <label><input type="radio" name="q31" value="a"> To enter data and instructions</label><br>
+  <label><input type="radio" name="q31" value="b"> To display pictures</label><br>
+  <label><input type="radio" name="q31" value="c"> To print documents</label>
+
+  <p><strong>Question 2:</strong> What does the Enter key do?</p>
+  <label><input type="radio" name="q32" value="a"> Deletes text</label><br>
+  <label><input type="radio" name="q32" value="b"> Confirms a command or starts a new line</label><br>
+  <label><input type="radio" name="q32" value="c"> Copies text</label>
+
+  <p><strong>Question 3:</strong> What does Backspace do?</p>
+  <label><input type="radio" name="q33" value="a"> Saves a file</label><br>
+  <label><input type="radio" name="q33" value="b"> Opens a program</label><br>
+  <label><input type="radio" name="q33" value="c"> Deletes the character before the cursor</label>
+
+  <p><strong>Question 4:</strong> What does Ctrl + C do?</p>
+  <label><input type="radio" name="q34" value="a"> Copies selected content</label><br>
+  <label><input type="radio" name="q34" value="b"> Pastes content</label><br>
+  <label><input type="radio" name="q34" value="c"> Closes a window</label>
+
+  <p><strong>Question 5:</strong> Which are the three main parts of a mouse?</p>
+  <label><input type="radio" name="q35" value="a"> Screen, cable and battery</label><br>
+  <label><input type="radio" name="q35" value="b"> Left button, right button and scroll wheel</label><br>
+  <label><input type="radio" name="q35" value="c"> Keyboard, screen and speaker</label>
+
+  <p><strong>Question 6:</strong> What does drag and drop mean?</p>
+  <label><input type="radio" name="q36" value="a"> Clicking twice quickly</label><br>
+  <label><input type="radio" name="q36" value="b"> Scrolling a page</label><br>
+  <label><input type="radio" name="q36" value="c"> Holding and moving an item to another place</label>
+
+  <br><br>
+  <button type="button" onclick="checkQuiz3()">Submit Answers</button>
+  <p id="quiz3-result"></p>
+</form>
+  </div>
   <div class="lesson">
 <h3>Lesson 4: Desktop and Operating Systems</h3>
 
