@@ -225,7 +225,7 @@ footer strong{color:var(--teal)}
 <section id="computer-course" hidden>
   <h2>Computer Basics for Beginners</h2>
   <p>Welcome to RASXORA! Let's learn computer skills step by step.</p>
-
+<div class="lesson">
 <h3>Lesson 1: Introduction to Computers</h3>
 
 <h4>1.1 Meaning of a Computer</h4>
@@ -289,7 +289,9 @@ the foundation of learning computer skills.
 <p><strong>Question 1:</strong> What is a computer?</p>
 <p><strong>Question 2:</strong> Name the four basic functions of a computer.</p>
 <p><strong>Question 3:</strong> Give two examples of computer use in education.</p>
+</div>
 
+  <div class="lesson">
 <h3>Lesson 2: Parts of a Computer</h3>
 
 <h4>2.1 Introduction</h4>
@@ -389,7 +391,9 @@ information for future use.
 <p><strong>Question 4:</strong> Explain one difference between RAM and an SSD.</p>
 <p><strong>Question 5:</strong> What is the difference between hardware and software?</p>
 
+  </div>
 
+  <div class="lesson">
 <h3>Lesson 3: Keyboard and Mouse</h3>
 
 <h4>3.1 Introduction</h4>
@@ -530,8 +534,9 @@ easier and more efficient.
 <p><strong>Question 4:</strong> Name the three main parts of a mouse.</p>
 <p><strong>Question 5:</strong> What is the difference between single-click and double-click?</p>
 <p><strong>Question 6:</strong> Explain what drag and drop means.</p>
+  </div>
 
-
+  <div class="lesson">
 <h3>Lesson 4: Desktop and Operating Systems</h3>
 
 <h4>4.1 Introduction</h4>
@@ -677,9 +682,9 @@ the taskbar, Start Menu and windows make computer use easier.
 <p><strong>Question 4:</strong> What is the purpose of the Start Menu?</p>
 <p><strong>Question 5:</strong> Explain the difference between Minimize and Close.</p>
 <p><strong>Question 6:</strong> Mention four parts of a Windows desktop.</p>
+  </div>
 
-
-  
+  <div class="lesson">
 <h3>Lesson 5: Files and Folders</h3>
 
 <h4>5.1 Introduction</h4>
@@ -843,7 +848,9 @@ Good organization makes information easier to find and manage.
 <p><strong>Question 5:</strong> Explain the difference between copying and moving a file.</p>
 <p><strong>Question 6:</strong> What is the purpose of the Recycle Bin?</p>
 <p><strong>Question 7:</strong> Mention three good file organization practices.</p>
+  </div>
 
+  <div class="lesson">
 <h3>Lesson 6: Using the Internet</h3>
 
 <h4>6.1 Introduction</h4>
@@ -957,7 +964,9 @@ The internet is a worldwide network that connects digital devices. It is used fo
 <li>Give two advantages of the internet.</li>
 <li>Mention two ways of staying safe online.</li>
 </ol>
+  </div>
 
+  <div class="lesson">
 <h3>Lesson 7: Basic Computer Security</h3>
 
 <h4>7.1 Introduction</h4>
@@ -1070,7 +1079,9 @@ Computer security protects devices, networks and information from different thre
 <li>What is two-factor authentication?</li>
 <li>Mention four ways of staying safe on the internet.</li>
 </ol>
+  </div>
 
+  <div class="lesson">
 <h3>Lesson 8: Practical Computer Project</h3>
 
 <h4>8.1 Introduction</h4>
@@ -1187,7 +1198,7 @@ These skills provide a strong foundation for learning more advanced digital skil
 <li>Why is it important to back up important files?</li>
 <li>Mention three practical skills you have learned in this course.</li>
 </ol>
-
+  
 <h4>Congratulations!</h4>
 <p>
 You have completed the Computer Basics for Beginners course at RASXORA.
@@ -1202,7 +1213,8 @@ Keep learning, keep practicing and continue developing your digital skills.
     <li>Store information</li>
     <li>Watch videos and learn</li>
   </ul>
-
+  </div>
+  
   <button onclick="document.getElementById('computer-course').hidden=true; document.getElementById('courses').scrollIntoView({behavior:'smooth'})">Back to Courses</button>
 </section>
 <section class="features" id="about">
@@ -1291,6 +1303,29 @@ document.querySelectorAll("#nav a").forEach(link=>{
     document.getElementById("nav").classList.remove("open");
   });
 });
+
+ const lessons = document.querySelectorAll('#computer-course .lesson');
+let currentLesson = 0;
+
+function showLesson(index) {
+  if (index < 0 || index >= lessons.length) return;
+
+  lessons.forEach((lesson, i) => {
+    lesson.hidden = i !== index;
+  });
+
+  currentLesson = index;
+}
+
+function nextLesson() {
+  showLesson(currentLesson + 1);
+}
+
+function previousLesson() {
+  showLesson(currentLesson - 1);
+}
+
+showLesson(0); 
 </script>
 
 </body>
