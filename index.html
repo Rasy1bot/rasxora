@@ -285,10 +285,30 @@ and stores information. Understanding these functions is
 the foundation of learning computer skills.
 </p>
 
+
 <h4>1.5 Quick Quiz</h4>
-<p><strong>Question 1:</strong> What is a computer?</p>
-<p><strong>Question 2:</strong> Name the four basic functions of a computer.</p>
-<p><strong>Question 3:</strong> Give two examples of computer use in education.</p>
+
+<form id="quiz1">
+  <p><strong>Question 1:</strong> What is a computer?</p>
+  <label><input type="radio" name="q1" value="a"> A machine that processes data</label><br>
+  <label><input type="radio" name="q1" value="b"> A type of food</label><br>
+  <label><input type="radio" name="q1" value="c"> A chair</label>
+
+  <p><strong>Question 2:</strong> Name the four basic functions of a computer.</p>
+  <label><input type="radio" name="q2" value="a"> Input, processing, output and storage</label><br>
+  <label><input type="radio" name="q2" value="b"> Eating, sleeping, walking and running</label><br>
+  <label><input type="radio" name="q2" value="c"> Drawing, singing, dancing and cooking</label>
+
+  <p><strong>Question 3:</strong> Give two examples of computer use in education.</p>
+  <label><input type="radio" name="q3" value="a"> Learning and research</label><br>
+  <label><input type="radio" name="q3" value="b"> Sleeping and eating</label><br>
+  <label><input type="radio" name="q3" value="c"> Washing and cleaning</label>
+
+  <br><br>
+  <button type="button" onclick="checkQuiz1()">Submit Answers</button>
+  <p id="quiz1-result"></p>
+</form>
+
 </div>
 
   <div class="lesson">
@@ -1329,6 +1349,24 @@ function previousLesson() {
 }
 
 showLesson(0); 
+  function checkQuiz1() {
+  let score = 0;
+
+  if (document.querySelector('input[name="q1"]:checked')?.value === "a") score++;
+  if (document.querySelector('input[name="q2"]:checked')?.value === "a") score++;
+  if (document.querySelector('input[name="q3"]:checked')?.value === "a") score++;
+
+  document.getElementById("quiz1-result").innerHTML =
+    "Your Score: " + score + " / 3";
+
+  if (score === 3) {
+    document.getElementById("quiz1-result").innerHTML +=
+      "<br>Excellent! You passed the quiz.";
+  } else {
+    document.getElementById("quiz1-result").innerHTML +=
+      "<br>Good try! Review the lesson and try again.";
+  }
+  }
 </script>
 
 </body>
