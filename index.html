@@ -1442,6 +1442,27 @@ showLesson(0);
       "<br>Good try! Review the lesson and try again.";
   }
   }
+  function checkQuiz3() {
+  let score = 0;
+
+  if (document.querySelector('input[name="q31"]:checked')?.value === "a") score++;
+  if (document.querySelector('input[name="q32"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q33"]:checked')?.value === "c") score++;
+  if (document.querySelector('input[name="q34"]:checked')?.value === "a") score++;
+  if (document.querySelector('input[name="q35"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q36"]:checked')?.value === "c") score++;
+
+  document.getElementById("quiz3-result").innerHTML =
+    "Your Score: " + score + " / 6";
+
+  if (score === 6) {
+    document.getElementById("quiz3-result").innerHTML +=
+      "<br>Excellent! You passed the quiz.";
+  } else {
+    document.getElementById("quiz3-result").innerHTML +=
+      "<br>Good try! Review the lesson and try again.";
+  }
+  }
 </script>
 
 </body>
