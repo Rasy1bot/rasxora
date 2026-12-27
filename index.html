@@ -405,11 +405,37 @@ information for future use.
 </p>
 
 <h4>2.8 Quick Quiz</h4>
-<p><strong>Question 1:</strong> What are input devices?</p>
-<p><strong>Question 2:</strong> Give four examples of output devices.</p>
-<p><strong>Question 3:</strong> What is the main function of the CPU?</p>
-<p><strong>Question 4:</strong> Explain one difference between RAM and an SSD.</p>
-<p><strong>Question 5:</strong> What is the difference between hardware and software?</p>
+
+<form id="quiz2">
+  <p><strong>Question 1:</strong> What are input devices?</p>
+  <label><input type="radio" name="q21" value="a"> Devices used to enter data</label><br>
+  <label><input type="radio" name="q21" value="b"> Devices used to display results</label><br>
+  <label><input type="radio" name="q21" value="c"> Devices used to store files</label>
+
+  <p><strong>Question 2:</strong> Which are output devices?</p>
+  <label><input type="radio" name="q22" value="a"> Keyboard and mouse</label><br>
+  <label><input type="radio" name="q22" value="b"> Monitor, printer and speakers</label><br>
+  <label><input type="radio" name="q22" value="c"> RAM and SSD</label>
+
+  <p><strong>Question 3:</strong> What is the main function of the CPU?</p>
+  <label><input type="radio" name="q23" value="a"> To print documents</label><br>
+  <label><input type="radio" name="q23" value="b"> To display images</label><br>
+  <label><input type="radio" name="q23" value="c"> To process instructions and data</label>
+
+  <p><strong>Question 4:</strong> What is one difference between RAM and an SSD?</p>
+  <label><input type="radio" name="q24" value="a"> RAM is temporary memory; SSD stores data long-term</label><br>
+  <label><input type="radio" name="q24" value="b"> Both are input devices</label><br>
+  <label><input type="radio" name="q24" value="c"> SSD is used only for sound</label>
+
+  <p><strong>Question 5:</strong> What is the difference between hardware and software?</p>
+  <label><input type="radio" name="q25" value="a"> They mean the same thing</label><br>
+  <label><input type="radio" name="q25" value="b"> Hardware is physical; software is programs</label><br>
+  <label><input type="radio" name="q25" value="c"> Software is physical; hardware is programs</label>
+
+  <br><br>
+  <button type="button" onclick="checkQuiz2()">Submit Answers</button>
+  <p id="quiz2-result"></p>
+</form>
 
   </div>
 
@@ -1364,6 +1390,27 @@ showLesson(0);
       "<br>Excellent! You passed the quiz.";
   } else {
     document.getElementById("quiz1-result").innerHTML +=
+      "<br>Good try! Review the lesson and try again.";
+  }
+  }
+
+  function checkQuiz2() {
+  let score = 0;
+
+  if (document.querySelector('input[name="q21"]:checked')?.value === "a") score++;
+  if (document.querySelector('input[name="q22"]:checked')?.value === "b") score++;
+  if (document.querySelector('input[name="q23"]:checked')?.value === "c") score++;
+  if (document.querySelector('input[name="q24"]:checked')?.value === "a") score++;
+  if (document.querySelector('input[name="q25"]:checked')?.value === "b") score++;
+
+  document.getElementById("quiz2-result").innerHTML =
+    "Your Score: " + score + " / 5";
+
+  if (score === 5) {
+    document.getElementById("quiz2-result").innerHTML +=
+      "<br>Excellent! You passed the quiz.";
+  } else {
+    document.getElementById("quiz2-result").innerHTML +=
       "<br>Good try! Review the lesson and try again.";
   }
   }
